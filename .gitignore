@@ -1,0 +1,11 @@
+# Cache directories
+__pycache__/
+
+
+# Data files
+*.mat
+*.csv
+*.npy
+*.npz
+*.yaml
+*.json
