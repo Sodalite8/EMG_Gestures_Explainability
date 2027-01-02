@@ -1,0 +1,73 @@
+# プロジェクト名（コンテナ名やイメージ名の接頭辞になる）
+# 省略するとフォルダ名の「docker」になり、他のリポジトリと衝突しやすい
+name: emg-gestures-explainability
+
+# ============================================================
+# 全サービス共通の設定（YAML アンカーで使い回す）
+# ============================================================
+x-common: &common
+    # ホストの workspace/ をマウント
+    volumes:
+        - ../workspace:/workspace
+    working_dir: /workspace
+    # コンテナを起動したままにする
+    command: sleep infinity
+    # init を PID 1 にして停止シグナルを中継する
+    # 省略すると停止シグナルが効かず、強制終了まで待たされる
+    init: true
+    # 共有メモリ（/dev/shm）の上限を 8GB にする
+    shm_size: 8gb
+
+services:
+    # ---------------- CPU ----------------
+    cpu:
+        # 共通設定を取り込む
+        <<: *common
+        # コンテナ名
+        container_name: emg-gestures-explainability-cpu
+        build:
+            # ビルドコンテキストは docker/
+            context: .
+            args:
+                BASE_IMAGE: python:3.11.14
+                REQUIREMENTS: requirements-cpu.txt
+        environment:
+            PYTHONHASHSEED: 0
+
+    # ---------------- CUDA 12.6 ----------------
+    cu126:
+        # 共通設定を取り込む
+        <<: *common
+        # コンテナ名（ホスト内で一意にする必要があるため、共通設定には書かない）
+        container_name: emg-gestures-explainability-cu126
+        build:
+            # ビルドコンテキストは docker/
+            context: .
+            args:
+                # CUDA 12.6 のベースイメージ
+                BASE_IMAGE: pytorch/pytorch:2.9.0-cuda12.6-cudnn9-runtime
+                REQUIREMENTS: requirements-cu126.txt
+        environment:
+            PYTHONHASHSEED: 0
+            CUBLAS_WORKSPACE_CONFIG: :4096:8
+        # ホストの GPU をすべてコンテナに渡す
+        gpus: all
+
+    # ---------------- CUDA 13.0 ----------------
+    cu130:
+        # 共通設定を取り込む
+        <<: *common
+        # コンテナ名（ホスト内で一意にする必要があるため、共通設定には書かない）
+        container_name: emg-gestures-explainability-cu130
+        build:
+            # ビルドコンテキストは docker/
+            context: .
+            args:
+                # CUDA 13.0 のベースイメージ
+                BASE_IMAGE: pytorch/pytorch:2.9.0-cuda13.0-cudnn9-runtime
+                REQUIREMENTS: requirements-cu130.txt
+        environment:
+            PYTHONHASHSEED: 0
+            CUBLAS_WORKSPACE_CONFIG: :4096:8
+        # ホストの GPU をすべてコンテナに渡す
+        gpus: all
