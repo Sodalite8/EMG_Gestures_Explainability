@@ -1,0 +1,80 @@
+# ---------------------------------------------------------
+# デフォルト設定：テキストファイルを自動的に検出し、
+# 改行コードをLFにする
+# ---------------------------------------------------------
+*       text=auto eol=lf
+
+# ---------------------------------------------------------
+# LFを使用する拡張子
+# ---------------------------------------------------------
+*.txt   text eol=lf
+*.md    text eol=lf
+*.tex   text eol=lf
+*.json  text eol=lf
+*.ipynb text eol=lf
+*.yml   text eol=lf
+*.yaml  text eol=lf
+*.toml  text eol=lf
+*.cfg   text eol=lf
+*.ini   text eol=lf
+*.csv   text eol=lf
+*.lock  text eol=lf
+*.sh    text eol=lf
+*.c     text eol=lf
+*.h     text eol=lf
+*.cpp   text eol=lf
+*.hpp   text eol=lf
+*.java  text eol=lf
+*.py    text eol=lf
+*.go    text eol=lf
+*.js    text eol=lf
+*.jsx   text eol=lf
+*.ts    text eol=lf
+*.tsx   text eol=lf
+*.html  text eol=lf
+*.css   text eol=lf
+*.svg   text eol=lf
+
+*.gitignore     text eol=lf
+*.gitattributes text eol=lf
+Dockerfile      text eol=lf
+Dockerfile.*    text eol=lf
+*.Dockerfile    text eol=lf
+*.dockerfile    text eol=lf
+.dockerignore   text eol=lf
+
+Makefile        text eol=lf
+*.mk            text eol=lf
+
+# ---------------------------------------------------------
+# CRLFを使用する拡張子
+# ---------------------------------------------------------
+*.bat   text eol=crlf
+*.cmd   text eol=crlf
+*.ps1   text eol=crlf
+
+# ---------------------------------------------------------
+# バイナリ (改行コードを変換しない)
+# ---------------------------------------------------------
+# 画像
+*.png   binary
+*.jpg   binary
+*.jpeg  binary
+*.gif   binary
+*.webp  binary
+
+# 文書
+*.pdf   binary
+
+# 圧縮ファイル
+*.zip   binary
+
+# モデルとデータ
+*.pt       binary
+*.pth      binary
+*.ckpt     binary
+*.npy      binary
+*.npz      binary
+*.pkl      binary
+*.parquet  binary
+*.h5       binary
