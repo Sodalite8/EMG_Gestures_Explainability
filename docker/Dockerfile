@@ -14,8 +14,8 @@ RUN apt-get update \
 
 # 対象の環境のrequirements.txtをコピー（docker-compose.yml の build.args で切り替える）
 #   CPU       : requirements-cpu.txt
-#   CUDA 12.6 : requirements-cu126.txt
-#   CUDA 13.0 : requirements-cu130.txt
+#   CUDA 12.6 : requirements-cuda126.txt
+#   CUDA 13.0 : requirements-cuda130.txt
 ARG REQUIREMENTS=requirements-cpu.txt
 COPY ./${REQUIREMENTS} ./requirements.txt
 

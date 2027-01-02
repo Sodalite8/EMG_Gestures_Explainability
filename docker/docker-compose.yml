@@ -35,18 +35,18 @@ services:
             PYTHONHASHSEED: 0
 
     # ---------------- CUDA 12.6 ----------------
-    cu126:
+    cuda126:
         # 共通設定を取り込む
         <<: *common
         # コンテナ名（ホスト内で一意にする必要があるため、共通設定には書かない）
-        container_name: emg-gestures-explainability-cu126
+        container_name: emg-gestures-explainability-cuda126
         build:
             # ビルドコンテキストは docker/
             context: .
             args:
                 # CUDA 12.6 のベースイメージ
                 BASE_IMAGE: pytorch/pytorch:2.9.0-cuda12.6-cudnn9-runtime
-                REQUIREMENTS: requirements-cu126.txt
+                REQUIREMENTS: requirements-cuda126.txt
         environment:
             PYTHONHASHSEED: 0
             CUBLAS_WORKSPACE_CONFIG: :4096:8
@@ -54,18 +54,18 @@ services:
         gpus: all
 
     # ---------------- CUDA 13.0 ----------------
-    cu130:
+    cuda130:
         # 共通設定を取り込む
         <<: *common
         # コンテナ名（ホスト内で一意にする必要があるため、共通設定には書かない）
-        container_name: emg-gestures-explainability-cu130
+        container_name: emg-gestures-explainability-cuda130
         build:
             # ビルドコンテキストは docker/
             context: .
             args:
                 # CUDA 13.0 のベースイメージ
                 BASE_IMAGE: pytorch/pytorch:2.9.0-cuda13.0-cudnn9-runtime
-                REQUIREMENTS: requirements-cu130.txt
+                REQUIREMENTS: requirements-cuda130.txt
         environment:
             PYTHONHASHSEED: 0
             CUBLAS_WORKSPACE_CONFIG: :4096:8
