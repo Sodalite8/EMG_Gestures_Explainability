@@ -1,0 +1,17 @@
+{
+    "name": "EMG Gestures Explainability CUDA 12.6",
+    "dockerComposeFile": "./../../docker/docker-compose.yml",
+    "service": "cuda126",
+    "runServices": ["cuda126"],
+    "workspaceFolder": "/workspace",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter",
+                "njpwerner.autodocstring",
+                "kevinrose.vsc-python-indent"
+            ]
+        }
+    }
+}

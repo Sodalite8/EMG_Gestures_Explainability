@@ -1,0 +1,17 @@
+{
+    "name": "EMG Gestures Explainability CPU",
+    "dockerComposeFile": "./../../docker/docker-compose.yml",
+    "service": "cpu",
+    "runServices": ["cpu"],
+    "workspaceFolder": "/workspace",
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "ms-python.python",
+                "ms-toolsai.jupyter",
+                "njpwerner.autodocstring",
+                "kevinrose.vsc-python-indent"
+            ]
+        }
+    }
+}
